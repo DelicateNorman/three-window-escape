@@ -1,0 +1,11 @@
+positive curvature and nine exact checks passed
+trial minimum [0.25965783481047799776924686 +/- 1.46e-27]
+axis grid 1 lower millionths 293786
+axis grid 2 lower millionths 275249
+axis grid 3 lower millionths 286925
+exact independent cost agreement 98
+rejected malformed record, inadmissible record and three near misses
+inverse width 1000 0.503221030 0.439584182 0.335612214 0.262612526
+inverse width 10000 0.500419415 0.436760687 0.333630518 0.260059693
+inverse width 100000 0.500049012 0.436388195 0.333368009 0.259705549
+inverse width 1000000 0.500005452 0.436344465 0.333337183 0.259663184

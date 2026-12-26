@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Three windows in a circular billiard},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}DYNAMICAL SYSTEMS \quad / \quad OPEN BILLIARDS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\ddt}{\mathop{}\!\mathrm d}
+\newcommand{\avg}{\operatorname{avg}}
+\begin{document}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad ESCAPE THROUGH SMALL WINDOWS}\par
+{\huge\bfseries\color{ink}Where should three windows go?\par}
+{\large Xinglang Zhang and Zhiqing Cui}\par
+Independent Researcher and HKUST \quad / \quad Equal contributions
+
+\subt{The experiment}
+In a unit disk a unit-speed point reflects specularly, except at $j$ absorbing boundary arcs. Measure boundary position in turns. Each arc has length $a$ in these units, so angular length $2\pi a$. Their starting points are $x_i$ modulo one, with $x_1=0$ by rotation. Interiors must be disjoint. Start at a collision drawn from the closed billiard's invariant collision probability, counting an initial hit as immediate escape. Let $P_{a,x}(T)$ be the probability of survival to physical time $T$. Minimize the scaled late tail
+\[
+ C_j(a)=\min_x \pi a\lim_{T\to\infty}T P_{a,x}(T).
+\]
+The positions may change with $a$. This order of limits gives a single window the limiting value one.
+
+\subt{An open design question}
+For $j=3$, does optimizing only
+\[
+ (0,Aa,1/2+Ba),\qquad
+ (A,B)\in\mathcal B=[1.4177,1.4179]\times[1.1035,1.1037]
+\]
+give the unrestricted limiting optimum as $a\downarrow0$? Equivalently, is
+\[
+ \boxed{\displaystyle \lim_{a\downarrow0}C_3(a)=
+           \min_{\mathcal B}\Phi(A,B)=0.25965783481047799776\ldots}
+\]
+with the explicit rational function of Section 4? No uniqueness outside this box is required.
+
+\subt{Partial results for review}
+We derive the exact optimum for two windows. For three, the limit exists and is an attained minimum over perturbations of finitely many rational layouts, with explicit though large bounds. One or zero independent resonances cannot win. The box above contains a strict local minimum, better than fixed equally spaced windows. The global comparison with other moving layouts remains unresolved.
+\page{1 \quad The late tail at fixed width}
+Write $\T=\R/\Z$ and
+\[
+ F(t,y)=\sum_{\text{circular gaps }g\text{ of }y}(g-t)_+^2,\qquad 0\le t\le1 .
+\]
+Include zero gaps for coincident points. The formula is continuous, including collisions. We use the following extension of Bunimovich and Dettmann [1,2] to arbitrary equal windows:
+\[
+ \pi a\lim_{T\to\infty}T P_{a,x}(T)=
+ \frac{\pi^2a}{2}\sum_{q\le1/a}\frac{\varphi(q)-\mu(q)}q F(qa,qx). \tag{1}
+\]
+Here $\varphi$ is Euler's totient and $\mu$ the M\"obius function. This also proves attainment at each small width by compactness.
+
+\subt{Rotation coordinates}
+The map adds a fixed turn $s\in(0,1)$ at each impact. Its flight time is $2\sin\pi s$. In boundary coordinate $u$ the launch measure is $(\pi/2)\sin(\pi s)\dd s\dd u$, since the signed angle to the inward normal is $\pi/2-\pi s$ and the angular density is half its cosine. To survive, the first $1+\lfloor T/(2\sin\pi s)\rfloor$ points must miss the windows.
+
+Fix $a$. Away from small neighborhoods of reduced fractions $p/q$ with $q\le1/a$, including the endpoints, escape occurs in a uniformly bounded number of steps. Indeed each such rotation from each start hits the interior of the first window, by density or uniform spacing. Compactness gives the bound by an open cover. Near each fraction choose the neighborhood so $q|s-p/q|<a/2$. Following every $q$-th impact then forces escape when the number of those steps times $q|s-p/q|$ exceeds one. Hence survivors satisfy $|s-p/q|\le C_a/T$, and the endpoints contribute zero in the scaled limit by the sine density.
+
+\page{2 \quad Resolving each periodic family}
+Set $s=p/q+v/T$ for an interior fraction. For fixed bounded $v$ the points of a given residue class of impact numbers become dense on the directed segment of signed length $v/(2\sin(\pi p/q))$ from its unperturbed point, in the sense that the largest step goes to zero and the endpoints converge. For $v=0$ the segment is a point.
+
+Thus for almost every starting position the limiting survival indicator tests whether the entire segment misses all windows translated by multiples of $1/q$. The only ambiguous positions have endpoint contact without interior intersection, a null set. The free gaps of this repeated obstacle have lengths $(g/q-a)_+$ repeated $q$ times, where $g$ ranges over the circular gaps at $qx$. The limiting surviving length at this $v$ is
+\[
+ q\sum_g\left(g/q-a-\frac{|v|}{2\sin(\pi p/q)}\right)_+ .
+\]
+Dominated convergence applies using the bounded $v$ support from Section 1 (enlarge its constant as needed). Integration in $v$ and multiplication by the launch density give
+$\pi\sin^2(\pi p/q)F(qa,qx)/q$ in the limit of $T P$. Summing over primitive numerators gives (1) since their cosine sum at frequency one is $\mu(q)$ by inclusion-exclusion.
+
+\subt{Fixed reference designs}
+In (1) the part involving $\mu(q)/q$ is $O(a\log(1/a))$ uniformly since $F\le1$. Also
+\[
+ \frac{\varphi(q)}q=\sum_{b\mid q}\frac{\mu(b)}b ,
+ \qquad \sum_{b\ge1}\mu(b)/b^2=6/\pi^2 .
+\]
+Riemann sums thus give $3\int_0^1(1-t)^2\dd t=1$ for one window. For three equally spaced windows the scaled weighted proportion of multiples of three is $1/4$ (Section 3). Such multiples give the single-gap value one. All other indices give $3\int_0^1 3(1/3-t)_+^2\dd t=1/9$. The limiting cost is $1/3$. This example illustrates why gap optimization for a single period is insufficient.
+
+\page{3 \quad Which layouts survive averaging?}
+Use $x$ for the vector of the last $j-1$ starting points, adjoining zero in $F$. Along any sequence $a\downarrow0$, pass to a subsequence with $x\to x^0$ in fixed local real lifts. For each $k\in\Z^{j-1}$ arrange that
+$k\cdot(x-x^0)/a$ converges in the extended line by diagonal extraction. Call $k$ resonant when $k\cdot x^0$ is rational and this limit $w_k$ is finite. The resonant vectors form a saturated subgroup, meaning that any integer vector with a nonzero multiple in the group belongs itself.
+
+For a continuous function $f$ of $t$ and a Fourier mode $\exp(2\pi\mathrm i k\cdot y)$ in the position variable, the limiting contribution of their product in (1) is zero for nonresonant $k$. For a resonant $k$ it is
+\[
+ 3\lambda(d_k)\int_0^1 f(t)\ee^{2\pi\mathrm i w_k t}\dd t,\quad
+ \lambda(d)=\frac{\mu(d)}{\prod_{p\mid d,\ p\ {\rm prime}}(p^2-1)},              \tag{2}
+\]
+where $d_k$ is the reduced denominator of $k\cdot x^0$.
+
+Indeed expand $\varphi(q)/q$ as above. For each fixed divisor $b$ the geometric sums on $q\in b\Z$ average to zero unless $b k\cdot x^0$ is integral and the drift is finite. In the divergent-drift case with integer limiting phase the normalized bound is $O_b(a/|k\cdot(x-x^0)|)$ on any subinterval. Step approximation handles continuous weights. Surviving terms give Riemann integrals, and the tail in $b$ is bounded by a constant times $\sum b^{-2}$. The coefficient is $(\pi^2/6)\sum_{d\mid b}\mu(b)/b^2=\lambda(d)$ by the Euler product.
+
+\subt{Rational layouts}
+When $x^0=u/s$ with integer vector $u$ and $x=x^0+a v+o(a)$, the cost is
+\[
+ \mathcal J(s,u,v)=3\sum_{l=0}^{s-1}\omega_l\int_0^1 F(t,lu/s+tv)\dd t,\quad
+ \omega_l\propto\prod_{p\mid\gcd(l,s)}(1-1/p).                            \tag{3}
+\]
+Products here and below are over primes, with weights summing to one. Indeed conditioning the divisor sum on $q\equiv l\bmod s$ gives a factor $1-1/p$ for $p\mid s$ dividing $l$, and one otherwise, while primes outside $s$ give common factors $1-1/p^2$. This also follows by testing the finite Fourier coefficients (2).
+
+\page{4 \quad The proposed configuration}
+Take $s=2$, $u=(0,1)$, $v=(A,B)$ in (3), with the initial zero still understood. In the box on page 1 let $p=1+A-B$, $q=1-A+B$. The two residue integrals, including the factor three, are
+\begin{align*}
+ E&=\frac1{1+A}+\frac{(B-1)^2}{A^2p},\\
+ O&=\frac18\left(\frac1p+\frac1{1+B}+\frac{(A-1)^2}{B^2q}\right)
+       -\frac{(3A-2B-2)^3}{8A^2 q(1+B)},\\
+ \Phi(A,B)&=(E+2O)/3 .
+\end{align*}
+For clarity these formulas integrate the following gap excesses. Take the positive parts, square, sum and integrate over the indicated intervals.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Residue & Interval & Potentially positive excesses\\
+\midrule
+Even & $[0,1/A]$ & $(B-1)t,\ 1-(A+1)t$\\
+     & $[1/A,1/B]$ & $1-pt$\\
+     & $[1/B,1]$ & none\\
+Odd  & $[0,1/(2B)]$ & $(A-1)t,\ 1/2-pt,\ 1/2-(1+B)t$\\
+     & $[1/(2B),1/A]$ & $1/2-qt$\\
+     & $[1/A,1]$ & $3/2-(1+B)t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sort $0,\{At\},\{Bt+l/2\}$ to obtain this table. For example the last excess is positive at $1/A$ since $3A>2+2B$. Shared endpoints have the same total cost. Direct polynomial integration gives the stated formulas.
+
+\subt{A certified local minimum}
+At the center specified to high precision in \texttt{local.py}, approximately $(1.41776957,1.10355811)$, the gradient norm is below $10^{-38}$. The Hessian is positive with determinant divided by trace larger than $0.04$ throughout the box, by real ball evaluation of the rational functions. Hence the smallest eigenvalue exceeds $0.04$. Taylor's inequality gives a value strictly above the center value at distance $10^{-34}$ in all directions. Thus the unique box minimizer lies inside that ball. Substitution encloses the minimum strictly between $0.25965783481047799776$ and $0.25965783481047799777$.
+\page{5 \quad Why the three-window search is finite in layout type}
+We show that the three-window limit exists and equals the minimum of (3) subject to
+\[
+ \begin{split}
+ 1\le s\le 2K^2D^2,\quad 0\le u_1,u_2<s,\qquad
+ |v_i|\le2KW,\\
+ K=1024,\quad D=64,\quad W=256.
+ \end{split}                                                               \tag{4}
+\]
+Take integer $s,u_i$, real $v_i$. Adjoin $u_0=v_0=0$ and require $|v_i-v_j|\ge1$ for distinct indices with $u_i=u_j$. This is a large reduction from arbitrary paths of window positions, though direct enumeration at these bounds would still be expensive.
+
+\subt{Fourier modes via the empty interval}
+For three points $0,y_1,y_2$, twice the integral from $h=t$ to one of the fraction of empty test arcs of length $h$ is $F(t,y)$, since an individual gap contributes $(g-h)_+$. Average over the test arc midpoint. The allowed points are in its complementary arc, whose indicator has Fourier coefficients, with its center taken as zero,
+\[
+ b_0(h)=1-h,\qquad b_j(h)=\frac{\sin(\pi j(1-h))}{\pi j}\quad(j\ne0).
+\]
+Averaging the product leaves the frequency triple $(k_0,k_1,k_2)$ with $k_0=-k_1-k_2$. Thus the coefficient is
+\[
+ f_k(t)=2\int_t^1 b_{k_0}(h)b_{k_1}(h)b_{k_2}(h)\dd h .
+\]
+This follows directly by integrating over the independent positions and the center, with no Fourier convergence assumption on the indicators. The coefficients are real. The constant term contributes $3\int_0^1 (1-t)^4/2\dd t=3/10$.
+
+There are three axes, each corresponding to one pair separation, with a zero frequency and two opposite integers. Otherwise up to a sign and permutation we have $m,n,-m-n$ for $m,n\ge1$. In the latter case put $l=m+n$ and $c_j=1-\cos(2\pi jt)$. The sine product identity gives
+\[
+ f_k(t)=\frac{c_m/m+c_n/n-c_l/l}{4\pi^4mnl}.
+\]
+
+\page{6 \quad Excluding a single nonaxis resonance}
+The following bounds supply explicit cutoffs. The axis coefficient at index $j\ge1$ is nonnegative and decreasing, with
+\[
+ f_k(0)=1/(2\pi^2j^2),\qquad
+ \int_0^1 f_k=\frac{1}{6\pi^2 j^2}+\frac1{2\pi^4 j^4}.
+\]
+Use the integral of $2(1-h)\sin^2(\pi j h)/(\pi j)^2$. For the other modes Section 5 gives
+\[
+ \int_0^1 |f_k|\le \frac{1/m+1/n+1/l}{4\pi^4mnl}
+ \le\frac{5}{16\pi^4 m^2 n^2},\qquad
+ \int_0^1 |f_k'|\le\frac1{\pi^3 mnl}.
+\]
+Indeed each $c_j$ integrates to one and $mn\le l^2/4$. The majorants are summable, with six copies of the positive $j$ series and six of the ordered $(m,n)$ series. For the derivative bound use Cauchy--Schwarz on two sine factors and bound the third by one. For its sum use $\sum_{m,n\ge1}1/(mnl)=\int_0^1\log^2(1-x)\dd x/x=2\sum j^{-3}<2.42$ by substitution and geometric expansion (sum through four then integrate the tail). Since $f_k(1)=0$, the series for $F$ converges absolutely uniformly and agrees with the continuous function by Fourier uniqueness. We may therefore use (2) term by term.
+
+In particular, summing over all nonzero $k$,
+\[
+ 3\sum\int |f_k|<1,\qquad 3\sum\int |f_k'|<3,\qquad
+ 3\sum_{\max_i|k_i|>K}\int |f_k|<1/K
+\]
+for the even $K$ of (4). For the last bound use $m>K/2$ or $n>K/2$ when $l>K$, $\sum_{j>M} j^{-2}\le1/M$, and $\sum j^{-2}=\pi^2/6$. For the first bound one may also use $\sum j^{-4}=\pi^4/90$.
+
+If there are no nonzero resonances, the limit is $3/10$. If all lie on a single nonaxis line, sum the estimates above just over both signs of multiples of its primitive vector. Taking the worst case $m=n=1$ for the primitive vector gives deviation at most
+\[
+ 6\cdot\frac5{16\pi^4}\sum_{j\ge1} j^{-4}=1/48 .
+\]
+
+\page{7 \quad A single pair relation is insufficient}
+For an axis, fix the limiting pair separation at a reduced fraction with denominator $s$, drift $w$. The remaining point effectively has independent uniform phase. More precisely the limiting sum keeping this axis and the constant equals (3) averaged with the remaining point uniform. This follows from (2) since all other modes are removed. The numerator of the reduced fraction is immaterial because multiplication by a unit permutes the residue weights. By reflection take $w\ge0$. If $s=1$ disjointness forces $w\ge1$.
+
+\subt{Large denominators or large drifts}
+For $w\ge2$ integration by parts against the cosine gives absolute deviation from $3/10$ bounded by
+\[
+ 6\sum_{j\ge1}\frac{1}{2\pi^2 j^2}\frac{1}{2\pi j w}
+ <0.03 ,
+\]
+using $\sum j^{-3}<1.21$. For $s\ge4$ we have
+\[
+ \sum_{j\ge1}\frac{|\lambda(s/\gcd(s,j))|}{j^2}
+ =\frac{\pi^2}{6}\frac{2^{\omega(s)}}{s^2}
+\]
+where $\omega(s)$ counts distinct prime factors. For a prime power $p^b$ exactly dividing $s$, the normalized local sum from $p^b\mid j$ is $p^{-2b}$ and that from valuation $b-1$ is also $p^{-2b}$. Use the Euler product. With fourth powers the local factor is $(p^2+2)/p^{4b}\le2/p^{2b}$. Thus by Section 6 the deviation is at most $(1/5)2^{\omega(s)}/s^2\le1/40$. The last factor before multiplication by $1/5$ is at most $1/8$ by considering one prime or at least two.
+
+\subt{Remaining compact checks}
+For each of the two gaps $g$ of the pair, averaging over a third uniform point gives
+\[
+ (1-g)(g-t)_+^2+\tfrac23(g-t)_+^3.
+\]
+Indeed the third point either misses the gap or splits it uniformly. The derivative in $g$ is in $[0,1]$, so the cost after integration and scaling by three is $3$-Lipschitz in $w$. Evaluate at multiples of $1/500$ through two for $s=1,2,3$, starting at one for $s=1$ and zero otherwise. Exact cubic integration in \texttt{axis.py} gives grid minima above $0.273$. Subtract $3/1000$ to conclude that every such axis limit exceeds $0.27$.
+
+\page{8 \quad Two independent resonances are necessary}
+For a subsequential limit retain nonzero resonances satisfying all three restrictions
+\[
+ \max_i|k_i|\le K,\qquad d_k\le D,\qquad |w_k|\le W .
+\]
+Taking real parts mode by mode, discarding any subset of the nonzero resonances failing any restriction costs in absolute value at most
+\[
+ 1/K+\frac{\pi^2}{6D^2}+\frac{3}{2\pi W}<0.004 .
+\]
+Use Section 6 for the first term and $|\lambda(d)|\le\pi^2/(6d^2)$ for the second by the Euler product. For the third integrate the real cosine contribution by parts, using $f_k(1)=0$ and the sine vanishing at zero. Both signs are counted in these bounds.
+
+If the retained set has rank below two, keep the constant and the entire line of resonances through one retained nonzero vector, or just the constant if there is none. By Sections 6--7 this gives at least $0.27$ before a loss of at most $0.004$. This cannot be optimal by Section 4. In particular, it is the simultaneous presence of two relations on the window-width scale that matters.
+
+\subt{Compactness of the remaining comparison}
+Any sequence attaining the lower limit of the minimum has a subsequence of Section 3. Choose two independent retained modes. Their two position coordinates give an integer two-by-two matrix $M$ of nonzero determinant of magnitude at most $2K^2$. The entries of $M x^0$ have denominators at most $D$, so $x^0$ has common denominator at most $2K^2D^2$. Further $M(x-x^0)/a$ has a finite limit bounded by $W$ in each coordinate. Applying the inverse gives a limiting drift bounded by $2KW$ in each coordinate. Disjointness forces the stated separation constraint in (4) at coincident base points.
+
+The cost on this subsequence is therefore (3). Conversely each layout of (4) is realized by $x=u/s+av$ modulo one for all sufficiently small $a$. Compactness and continuity for each denominator give an attained minimum. The lower and upper limits agree, proving (4). This reasoning also shows that every asymptotically minimizing sequence admits a subsequence of the indicated form.
+
+The cutoff bounds are only used to prove finiteness. A counterexample need not obey them provided it is physically admissible.
+\page{9 \quad Solving the two-window comparison}
+The same issue of moving layouts already matters for two windows. We obtain
+\[
+ \boxed{\displaystyle\lim_{a\downarrow0}C_2(a)
+ =\frac12\left(1-\frac{3-\sqrt5}{6}\right).}
+\]
+Up to reflection, achieving this value in the limit requires separation
+$1/2+(3-\sqrt5)a/2+o(a)$ in turns. Every fixed nonzero separation instead gives $1/2$, in agreement with the leading fixed-angle comparison discussed in [1].
+
+\subt{Drift at a rational separation}
+Write $y$ for the single phase. The constant Fourier coefficient of
+$(y-t)_+^2+(1-y-t)_+^2$, $0\le y\le1$, is $2(1-t)^3/3$, giving cost $1/2$. For $k\ge1$ put $\omega=2\pi k$. Integration by parts gives the coefficient
+\[
+ \frac{4(1-t)}{\omega^2}+\frac{4\sin(\omega t)}{\omega^3}.
+\]
+It is absolutely summable uniformly. If any nonzero resonance exists the base separation is rational, say of reduced denominator $s$, and the absolute drift $w$ is finite. At $s=1$ we must have $w\ge1$. Integrating the coefficient times $\cos(\omega wt)$ on $[0,1]$ gives
+\[
+ \frac{4(1-\cos(\omega w))}{\omega^4 w^2(1-w^2)}
+\]
+with continuous limits at zero and one. Write $B(x)=\{x\}^2(1-\{x\})^2$. The identity $\sum_{k\ge1}(1-\cos(2\pi kx))/k^4=\pi^4 B(x)/3$ follows by integrating the Fourier coefficients of the polynomial on one period by parts.
+
+Thus for noninteger $w$ the relative correction to $1/2$ is
+\[
+ \frac{B(w)}{w^2(1-w^2)}
+ \ \avg_{k\ge1}\lambda(s/\gcd(k,s)),                                     \tag{5}
+\]
+where the weights are proportional to $(1-\cos(2\pi k w))/k^4$. At positive integers the correction vanishes. At $w=0$ the limiting weights are proportional to $1/k^2$ by dominated convergence. Their average of $\lambda$ is zero when $s>1$, by the prime-factor calculation of Section 7 with the two equal contributions at each prime carrying opposite signs.
+
+\page{10 \quad Why the optimal pair is nearly antipodal}
+For $w>1$ the absolute correction in (5) is at most $2/27$. Indeed on $1<w<2$ it is bounded by $(w-1)(2-w)^2/2$ and beyond two use $B\le1/16$. Now let $0<w<1$. The prefactor is $(1-w)/(1+w)\le1$. The fraction of the weight on multiples of $b$ is
+\[
+ \frac{B(bw)}{b^4 B(w)}\le b^{-2}
+\]
+by $1-\cos(bx)\le b^2(1-\cos x)$ term by term.
+
+For odd $s\ge3$ the negative terms are at worst $-1/8$. For $4\mid s$ only even $k$ contribute to the average, with coefficients at least $-1/3$, giving a bound $-1/12$. For $s=2r$ with odd $r\ge3$, use $-1/3$ on multiples of $r$ and $-1/8$ on other even indices. For other odd indices, the denominator contains two and at least one odd prime. A nonzero negative term requires at least two distinct odd primes, giving a lower bound $-1/576$. Thus the average is at least $-1/(3r^2)-1/32-1/576$. In every case $s\ge3$ the relative correction is bounded below by $-1/8$.
+
+\subt{The exceptional denominator}
+At $s=2$ the numerator in (5) after multiplication by the average is
+\[
+ \frac{B(2w)/4-B(w)}{3}.
+\]
+It is nonpositive and symmetric about $1/2$. The denominator $w^2(1-w^2)$ is larger at $w>1/2$ than at $1-w$, so it suffices to minimize on $0<w\le1/2$. The correction there equals
+\[
+ \frac{-2w+3w^2}{3(1-w^2)} .
+\]
+Its unique minimum is at $w=(3-\sqrt5)/2$, with value $-w/3<-1/8$. This proves the two-window result by applying the subsequential argument of Section 3 to minimizing layouts and taking the indicated motion as a trial. In particular any sequence achieving the optimum must have absolute displacement divided by window width tending to this $w$.
+
+\page{11 \quad Checking a competing three-window design}
+Given integers $s\ge1$, $0\le i,j<s$ and rational drifts $v_1,v_2$, use
+\[
+ x=(0,i/s+a v_1,j/s+a v_2)\pmod1 .
+\]
+The verifier checks separation at coincident base positions. For each residue in (3) it splits the unit time interval at every crossing modulo one of two affine functions (including the fixed zero). Within each interval the circular gaps are affine. Split off their positive excesses over $t$. If an excess has successive endpoint values $p,q$ on an interval of length $l$ where it is nonnegative, its integrated contribution including the factor three is $l(p^2+pq+q^2)$. All calculations are rational. The axis program uses the same partition with Simpson's rule, exact for the cubic in Section 7.
+
+\subt{What constitutes a counterexample}
+An admissible cost below $0.25965783481047799776$ disproves the proposed optimum by the enclosure in Section 4. The verifier checks this sufficient condition. A smaller improvement could require a tighter enclosure of the candidate. If a strict competitor exists, rational drifts suffice by continuity and density in the closed separation regions, which are finite unions of rational polyhedra.
+
+For example the trial $s=3$, $(i,j)=(1,2)$, $(v_1,v_2)=(0.594,0.297)$ gives
+\[
+ \frac{115370902375}{442558733043}=0.2606906016\ldots .
+\]
+It improves on fixed equally spaced windows but misses the proposed value. Numerical searches over small denominators gave no strict improvement. Neither local optimization nor the two-window theorem settles the three-window case.
+
+\subt{Size of the remaining task}
+Even with (4) the discrete search is large. For each fixed integer layout the drift domain can be partitioned by the relative order of the finitely many collision times and threshold crossings. On each piece (3) is rational in the drifts, treating coincident lines separately. We have not resolved the global minimization of these functions.
+
+\page{12 \quad Context and scope}
+\includegraphics[width=\linewidth]{windows.png}
+
+The left panel shows a trial at a visible window width. The asymptotic comparison uses widths tending to zero. On the right the horizontal coordinate is the displacement from the antipode in window widths, with $A=1.41776957$.
+
+\subt{Relation to earlier work}
+\begin{enumerate}
+\item L. A. Bunimovich and C. P. Dettmann, \href{https://arxiv.org/abs/nlin/0408009v2}{Open circular billiards and the Riemann hypothesis}. They analyze escape at long times and discuss the common small-window leading term at fixed nonzero separation.
+\item L. A. Bunimovich and C. P. Dettmann, \href{https://arxiv.org/abs/math/0603373v1}{Escape from a circle and Riemann hypotheses}. Theorem 2 gives the two-window formula in continuous time, with angular widths. Section 1 above uses the same collision probability and gives a direct argument for several windows. The discussion around their Theorem 5 treats regular polygons of windows.
+\end{enumerate}
+The optimization here allows window positions to vary during the outer limit and uses only the leading coefficient. We assume no conjectural number-theoretic estimates. The particle starts on the collision section, so the weighting of the periodic families should not be transferred unchanged to launches uniform in the disk.
+
+The joint scaling in \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-014343/}{Physics Commons PC-14343} concerns a different time regime. Here the late-time tail is taken at each fixed width before optimization and shrinking.
+\end{document}
